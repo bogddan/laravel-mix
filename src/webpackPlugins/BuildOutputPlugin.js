@@ -3,8 +3,20 @@ const chalk = require('chalk');
 const Table = require('cli-table3');
 const readline = require('readline');
 const stripAnsi = require('strip-ansi');
-const { formatSize } = require('webpack/lib/SizeFormatHelpers');
 const { version } = require('../../package.json');
+
+/**
+ * @param {number} size
+ * @returns {string}
+ */
+function formatSize(size) {
+    if (typeof size !== 'number' || Number.isNaN(size)) return 'unknown size';
+    if (size <= 0) return '0 bytes';
+    const units = ['bytes', 'KiB', 'MiB', 'GiB'];
+    const i = Math.floor(Math.log(size) / Math.log(1024));
+    const index = Math.min(i, units.length - 1);
+    return `${+parseFloat((size / Math.pow(1024, index)).toPrecision(3))} ${units[index]}`;
+}
 
 /**
  * @typedef {object} BuildOutputOptions
