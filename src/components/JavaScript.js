@@ -1,4 +1,4 @@
-const glob = require('glob');
+const { globSync } = require('glob');
 const File = require('../File');
 const Assert = require('../Assert');
 const { Component } = require('./Component');
@@ -24,7 +24,7 @@ module.exports = class JavaScript extends Component {
      */
     register(entry, output) {
         if (typeof entry === 'string' && entry.includes('*')) {
-            entry = glob.sync(entry);
+            entry = globSync(entry);
         }
 
         Assert.js(entry, output);
