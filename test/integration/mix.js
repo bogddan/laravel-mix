@@ -85,7 +85,7 @@ test.serial('compiling just js', async t => {
 
     mix.js('test/fixtures/integration/src/js/app.js', 'js/app.js');
     mix.vue({ extractStyles: 'css/vue-styles.css' });
-    mix.react();
+
     mix.extract();
 
     await webpack.compile();
@@ -99,7 +99,7 @@ test.serial('compiling js and css together', async t => {
 
     // Build a simple mix setup
     mix.js('test/fixtures/integration/src/js/app.js', 'js/app.js');
-    mix.react();
+
     mix.sass('test/fixtures/integration/src/css/app.scss', 'css/app.css');
     mix.postCss('test/fixtures/integration/src/css/app.css', 'css/app.css');
     mix.vue({ extractStyles: 'css/vue-styles.css' });
@@ -124,7 +124,7 @@ test.serial('node browser polyfills: enabled', async t => {
 
     mix.js('test/fixtures/integration/src/js/app.js', 'js/app.js');
     mix.vue({ extractStyles: 'css/vue-styles.css' });
-    mix.react();
+
     mix.extract();
     mix.options({ legacyNodePolyfills: true });
 
@@ -145,7 +145,7 @@ test.serial('node browser polyfills: disabled', async t => {
 
     mix.js('test/fixtures/integration/src/js/app.js', 'js/app.js');
     mix.vue({ extractStyles: 'css/vue-styles.css' });
-    mix.react();
+
     mix.extract();
     mix.options({ legacyNodePolyfills: false });
 
