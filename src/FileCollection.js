@@ -1,9 +1,8 @@
 let path = require('path');
 let fs = require('fs-extra');
 let babel = require('@babel/core');
-let glob = require('glob');
+const { glob } = require('glob');
 let _ = require('lodash');
-let { promisify } = require('util');
 let Log = require('./Log');
 let File = require('./File');
 
@@ -88,15 +87,13 @@ class FileCollection {
                 : file
         })
 
-        let globAsync = promisify(glob)
-
         // 3. Expand globs
         let groups = await Promise.all(files.map(async file => {
             if (! file.contains('*')) {
                 return [file]
             }
 
-            let files = await globAsync(file.path(), { nodir: true });
+            let files = await glob(file.path(), { nodir: true });
 
             if (!files.length) {
                 Log.feedback(`Notice: The ${file.path()} search produced no matches.`);
